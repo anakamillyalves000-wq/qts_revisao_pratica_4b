@@ -1,11 +1,16 @@
-# ==============================================================================
-# REVISAO PRATICA DE QTS (4 BIMESTRE): CICLO TDD COMPLETO COM PYTEST
-#
-# Ciclo 1: Escreva primeiro os testes para as regras base de permanencia
-#          (Fase Red), implemente a funcao em app/estacionamento/tarifacao.py
-#          (Fase Green) e refatore com constantes (Fase Refactor).
-#
-# Ciclo 2: Adicione os novos testes para descontos por perfil_usuario e
-#          teto maximo de 50.0 reais (Fase Novo Red), implemente a regra
-#          (Fase Novo Green) e refatore com dicionario (Fase Novo Refactor).
-# ==============================================================================
+from app.estacionamento.tarifacao import calcular_tarifa_estacionamento
+
+def test_tolerancia_de_saida_ou_entrada_nula():
+    # Testes com valor zero ou negativo resulta em 0
+    assert calcular_tarifa_estacionamento(0) == 0.0 
+    assert calcular_tarifa_estacionamento (-1) == 0
+
+def test_permanencia_curta():
+    # Teste com permanência curta de 1 a 4 horas
+    assert calcular_tarifa_estacionamento(3) == 12.0
+    assert calcular_tarifa_estacionamento (2) == 8.0
+
+def test_permanencia_prolongada():
+    # Teste com permanência acima de 4 horas
+    assert calcular_tarifa_estacionamento (6) == 21.0
+    assert calcular_tarifa_estacionamento (7) == 23.5
