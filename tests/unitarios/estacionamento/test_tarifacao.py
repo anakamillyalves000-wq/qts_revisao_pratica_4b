@@ -31,8 +31,10 @@ def test_desconto_30_por_cento_para_professor():
     
 def test_sem_desconto_para_perfis_desconhecidos():
     # Teste com perfis desconhecidos/Visitante
-    assert calcular_tarifa_estacionamento (3, "Visitante") == 12.0
+    assert calcular_tarifa_estacionamento (3, "visitante") == 12.0
     assert calcular_tarifa_estacionamento (3, " Visitante ") == 12.0
-    assert calcular_tarifa_estacionamento (3, "Desconhecido") == 12.0
+    assert calcular_tarifa_estacionamento (3, "desconhecido") == 12.0
     assert calcular_tarifa_estacionamento (3, " Desconhecido ") == 12.0
     
+def test_teto_de_50_reais_em_estadias_prolongadas():
+    assert calcular_tarifa_estacionamento (24, "visitante") == 50.0 
